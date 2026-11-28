@@ -15,7 +15,7 @@ export function buildMongoURI({ useSrv = true } = {}) {
 
   if (!process.env.MONGO_USER || !process.env.MONGO_PASSWORD) {
   throw new Error('MONGO_USER and MONGO_PASSWORD must be set in environment variables');
-}
+  }
 
   const user = encodeURIComponent(process.env.MONGO_USER);
   const pass = encodeURIComponent(process.env.MONGO_PASSWORD);
