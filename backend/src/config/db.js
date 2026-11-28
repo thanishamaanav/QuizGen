@@ -13,8 +13,12 @@ export function buildMongoURI({ useSrv = true } = {}) {
     return process.env.MONGODB_URI_WITH_PORT;
   }
 
-  const user = encodeURIComponent(process.env.MONGO_USER || 'thanisha07072006_db_user');
-  const pass = encodeURIComponent(process.env.MONGO_PASSWORD || 'thanisha07072006_db_user');
+  if (!process.env.MONGO_USER || !process.env.MONGO_PASSWORD) {
+  throw new Error('MONGO_USER and MONGO_PASSWORD must be set in environment variables');
+}
+
+  const user = encodeURIComponent(process.env.MONGO_USER);
+  const pass = encodeURIComponent(process.env.MONGO_PASSWORD);
   const host = process.env.MONGO_HOST || 'cluster0.yirlzgn.mongodb.net';
   const db = process.env.MONGO_DB || 'quiz_app';
   const port = process.env.MONGO_PORT || '27017';
